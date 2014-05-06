@@ -1,4 +1,5 @@
 List naming and style conventions here.
 
-* **RAM Variables** - Constant notation (i.e. NUM_OF_CHARACTERS_IN_BATTLE_PARTY)
-* **Subroutines** - Lower CamelCase (i.e. clearSpellAnimationProperties)
+* **Enum** - Constant notation (i.e. MUSIC_ENEMY_ATTACK)
+* **Subroutine Label** - Lower CamelCase (i.e. clearSpellAnimationProperties)
+* **RAM Location** - "RAM_" prefix followed by Upper CamelCase (i.e. RAM_TileAnimMapIdx)
