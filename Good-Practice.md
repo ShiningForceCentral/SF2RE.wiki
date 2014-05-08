@@ -1,13 +1,10 @@
-## Relative Jump Tables (rjt_xxx)
+## Relative Address Tables
 
-Unfortunately, IDA's IDC export feature does not properly export what we call "Relative Jump Tables", when they are after address 0xFFFF. We have to fix them with a dedicated idc script : fixrjts.idc. It means that **for every newly defined RJT in the IDB after address 0xFFFF, this RJT needs the corresponding commands in fixrjts.idc**.
+IDA's IDC export function does not properly export the following structures, when they are located after address 0xFFFF :
+- Relative Jump Tables (RJT, labeled with prefix "rjt_")
+- Branch Tables (BT, labeled with prefix "bt_")
+- Relative Pointer Tables (RPT, labeled with prefix "rpt_")
 
+The script generate/fixes/fixes.idc contains the needed instructions to fix all the RJTs/BTs/RPTs that are defined in the IDB. 
 
-## Branch Tables (bt_xxx)
-
-Same as RJTs : **for every newly defined BT in the IDB after address 0xFFFF, this BT needs the corresponding commands in fixbts.idc**.
-
-
-## Relative Pointer Tables (rpt_xxx)
-
-Same as RJTs and BTs : **for every newly defined RPT in the IDB after address 0xFFFF, this RPT needs the corresponding commands in fixrpts.idc**.
+**Beware : Everytime a new RJT/BT/RPT is defined after 0xFFFF, it also has to be defined in generate/fixes/fixes.idc.**
